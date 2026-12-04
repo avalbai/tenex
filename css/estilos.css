@@ -1,31 +1,33 @@
 /* =========================================================
    TENEX · Hoja de estilos
 
-   Idea de diseño: una escala térmica.
-   Todo el color de la web va del frío (azul) al calor (ámbar),
-   como la distribución de temperaturas de una pastilla de
-   combustible. Esa franja aparece en el título, en el borde de
-   la cabecera y en las tarjetas (de la más fría a la más cálida).
+   Identidad visual
+   - Paleta: verde menta (el del logo), azul noche y rojo granate mate.
+   - Forma: el corchete del logo ([) se repite en el título y en
+     los subtítulos; las secciones se separan con ondas y las
+     piezas grandes tienen contornos orgánicos (como piedras de río).
+   - Carácter: letra gruesa y compacta, bordes marcados y sombras
+     duras. Juvenil por las formas, serio por el peso.
 
-   Para cambiar la identidad visual, edita solo el bloque :root.
+   Para cambiar la identidad, edita solo el bloque :root.
    ========================================================= */
 
 :root {
-  /* --- Colores (provisionales: sustituir por los de la marca) --- */
-  --color-fondo-oscuro: #0f2c3d;   /* cabecera, inicio, "únete" */
-  --color-fondo-profundo: #0a2030; /* pie */
-  --color-fondo-claro: #f4f6f7;    /* secciones claras */
-  --color-blanco: #ffffff;
-  --color-texto-claro: #e9eef0;    /* texto sobre fondo oscuro */
-  --color-texto: #14232c;          /* texto sobre fondo claro */
-  --color-texto-suave: #4a5b64;    /* textos secundarios sobre claro */
-  --color-acento: #f0a23a;         /* calor / energía */
-  --color-frio: #3a8fb7;           /* extremo frío de la escala */
-  --color-linea: #c9d3d8;          /* separadores sobre fondo claro */
-  --color-foco: #0f2c3d;           /* anillo de foco sobre fondo claro */
+  /* --- Colores de marca --- */
+  --color-menta: #63ffbe;          /* el verde del logo */
+  --color-menta-claro: #8dffd2;    /* hover sobre menta */
+  --color-menta-suave: #d6fcea;    /* etiquetas y fondos suaves */
+  --color-noche: #0c1830;          /* azul noche */
+  --color-noche-profundo: #08111f; /* pie */
+  --color-granate: #7a2434;        /* rojo granate mate */
 
-  /* La escala térmica completa, reutilizable */
-  --escala-termica: linear-gradient(90deg, var(--color-frio), var(--color-acento));
+  /* --- Neutros --- */
+  --color-fondo-claro: #effcf6;    /* blanco con un toque de menta */
+  --color-blanco: #ffffff;
+  --color-texto: #0c1830;          /* texto sobre claro */
+  --color-texto-suave: #44506a;    /* textos secundarios sobre claro */
+  --color-texto-claro: #f1f5fb;    /* texto sobre oscuro */
+  --color-foco: #0c1830;           /* anillo de foco sobre claro */
 
   /* --- Tipografía (fuentes del sistema: no cargan nada externo) --- */
   --fuente: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -38,7 +40,8 @@
     calc((100vw - var(--ancho-max)) / 2)
   );
   --espacio-seccion: clamp(3rem, 8vw, 6rem);
-  --radio: 0.375rem;
+  --onda: clamp(1.75rem, 4.5vw, 3.75rem); /* alto de la onda entre secciones */
+  --radio-hoja: 2.25rem 0.5rem 2.25rem 0.5rem;
 }
 
 /* ---------- Base ---------- */
@@ -50,7 +53,7 @@
 }
 
 html {
-  scroll-padding-top: calc(var(--alto-cabecera) + 1rem);
+  scroll-padding-top: calc(var(--alto-cabecera) + var(--onda));
   -webkit-text-size-adjust: 100%;
 }
 
@@ -84,15 +87,15 @@ a:focus-visible,
 .boton:focus-visible {
   outline: 3px solid var(--color-foco);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
-/* Sobre fondos oscuros el anillo de foco es ámbar */
+/* Sobre fondos oscuros y granate el anillo de foco es menta */
 .cabecera,
 .inicio,
 .unete,
 .pie {
-  --color-foco: var(--color-acento);
+  --color-foco: var(--color-menta);
 }
 
 h1,
@@ -112,11 +115,11 @@ p {
   left: 1rem;
   z-index: 100;
   padding: 0.6rem 1rem;
-  background: var(--color-acento);
-  color: var(--color-fondo-oscuro);
-  font-weight: 700;
+  background: var(--color-menta);
+  color: var(--color-noche);
+  font-weight: 800;
   text-decoration: none;
-  border-radius: 0 0 var(--radio) var(--radio);
+  border-radius: 0 0 0.75rem 0.75rem;
   transform: translateY(-120%);
 }
 
@@ -136,33 +139,26 @@ p {
   gap: 1.5rem;
   height: var(--alto-cabecera);
   padding-inline: var(--margen-lateral);
-  background: var(--color-fondo-oscuro);
+  background: var(--color-noche);
   color: var(--color-texto-claro);
-}
-
-/* Franja térmica fina en el borde inferior */
-.cabecera::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 3px;
-  background: var(--escala-termica);
+  border-bottom: 1px solid rgba(241, 245, 251, 0.12);
 }
 
 .marca {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.6rem;
   flex-shrink: 0;
-  font-size: 1.25rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
+  font-size: 1.3rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
   text-decoration: none;
 }
 
 .marca img {
   width: 2.5rem;
   height: 2.5rem;
+  margin-left: -0.5rem;
   object-fit: contain;
 }
 
@@ -189,21 +185,21 @@ p {
 }
 
 .menu a:hover {
-  border-bottom-color: var(--color-acento);
+  border-bottom-color: var(--color-menta);
 }
 
 /* El enlace "Únete" destaca como botón */
 .menu a.boton-menu {
-  padding: 0.45rem 1.1rem;
-  background: var(--color-acento);
-  color: var(--color-fondo-oscuro);
-  font-weight: 700;
+  padding: 0.45rem 1.2rem;
+  background: var(--color-menta);
+  color: var(--color-noche);
+  font-weight: 800;
   border: 0;
-  border-radius: var(--radio);
+  border-radius: 999px;
 }
 
 .menu a.boton-menu:hover {
-  background: #f6b55c;
+  background: var(--color-menta-claro);
 }
 
 /* ---------- Botones ---------- */
@@ -219,107 +215,152 @@ p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 3rem;
-  padding: 0.75rem 1.6rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.9rem;
   font-size: 1rem;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.2;
   text-decoration: none;
-  border: 2px solid transparent;
-  border-radius: var(--radio);
+  border: 3px solid transparent;
+  border-radius: 999px;
 }
 
 .boton-principal {
-  background: var(--color-acento);
-  color: var(--color-fondo-oscuro);
+  background: var(--color-menta);
+  border-color: var(--color-menta);
+  color: var(--color-noche);
 }
 
 .boton-principal:hover {
-  background: #f6b55c;
+  background: var(--color-menta-claro);
+  border-color: var(--color-menta-claro);
 }
 
 .boton-secundario {
-  border-color: rgba(233, 238, 240, 0.55);
+  border-color: rgba(241, 245, 251, 0.65);
   color: var(--color-texto-claro);
 }
 
 .boton-secundario:hover {
-  border-color: var(--color-acento);
-  color: var(--color-acento);
+  border-color: var(--color-menta);
+  color: var(--color-menta);
+}
+
+/* ---------- El corchete del logo ----------
+   Se dibuja con tres franjas de fondo: una barra vertical y dos brazos.
+   Todo va en "em", así que escala con el tamaño de letra de cada título. */
+
+.inicio h1,
+.bloque h3 {
+  --c: var(--color-menta);   /* color del corchete */
+  --g: 0.17em;               /* grosor */
+  --brazo: 0.75em;           /* largo de los brazos */
+  width: fit-content;
+  padding-block: 0.12em;
+  padding-left: calc(var(--brazo) + 0.25em);
+  background:
+    linear-gradient(var(--c), var(--c)) left top / var(--brazo) var(--g) no-repeat,
+    linear-gradient(var(--c), var(--c)) left bottom / var(--brazo) var(--g) no-repeat,
+    linear-gradient(var(--c), var(--c)) left center / var(--g) 100% no-repeat;
 }
 
 /* ---------- Sección de inicio ---------- */
 
 .inicio {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   grid-auto-rows: auto;
   align-content: center;
   column-gap: clamp(2rem, 6vw, 5rem);
   min-height: calc(100vh - var(--alto-cabecera));
   min-height: calc(100svh - var(--alto-cabecera));
-  padding: var(--espacio-seccion) var(--margen-lateral);
+  padding: var(--espacio-seccion) var(--margen-lateral) calc(var(--espacio-seccion) + var(--onda));
+  background: var(--color-noche);
   color: var(--color-texto-claro);
-  /* Calor detrás del logo y frío en los bordes */
-  background:
-    radial-gradient(48rem 34rem at 82% 42%, rgba(240, 162, 58, 0.22), transparent 65%),
-    radial-gradient(34rem 28rem at 100% 100%, rgba(58, 143, 183, 0.28), transparent 65%),
-    var(--color-fondo-oscuro);
+}
+
+/* Dos manchas orgánicas detrás del logo: la menta y, más pequeña, la granate */
+.inicio::before,
+.inicio::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+}
+
+.inicio::before {
+  top: 50%;
+  right: calc(var(--margen-lateral) - 6rem);
+  width: clamp(16rem, 46vw, 40rem);
+  aspect-ratio: 1;
+  background: var(--color-menta);
+  border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
+  transform: translateY(-50%);
+}
+
+.inicio::after {
+  bottom: 9%;
+  right: calc(var(--margen-lateral) + 20rem);
+  width: clamp(7rem, 19vw, 16rem);
+  aspect-ratio: 1;
+  background: var(--color-granate);
+  border-radius: 42% 58% 38% 62% / 55% 40% 60% 45%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .inicio::before {
+    animation: moldear 16s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes moldear {
+  to {
+    border-radius: 44% 56% 61% 39% / 40% 62% 38% 60%;
+  }
 }
 
 .inicio > * {
   grid-column: 1;
 }
 
-.logo-tenex {
+/* El logo va dentro de una "piedra" blanca: su texto es negro y su fondo blanco.
+   La forma está en el contenedor (no en la imagen) para que no recorte el corchete. */
+.logo-piedra {
+  --w: clamp(15rem, 36vw, 28rem);
   grid-column: 2;
   grid-row: 1 / span 5;
   align-self: center;
   justify-self: center;
-  width: clamp(11rem, 30vw, 24rem);
+  width: var(--w);
+  padding: calc(var(--w) * 0.09) calc(var(--w) * 0.12);
+  background: var(--color-blanco);
+  border-radius: 26% 34% 24% 30% / 40% 44% 36% 46%;
+  transform: rotate(-2deg);
+}
+
+.logo-tenex {
+  width: 100%;
   height: auto;
-  filter: drop-shadow(0 1.5rem 3rem rgba(0, 0, 0, 0.35));
 }
 
 .inicio h1 {
+  --g: 0.17em;
+  --brazo: 0.72em;
   margin: 0;
-  font-size: clamp(3.5rem, 12vw, 8rem);
-  font-weight: 800;
+  font-size: clamp(3.25rem, 10vw, 7rem);
+  font-weight: 900;
   line-height: 0.95;
   letter-spacing: -0.02em;
-}
-
-/* Franja térmica que se "calienta" al cargar la página */
-.inicio h1::after {
-  content: "";
-  display: block;
-  width: min(22rem, 70%);
-  height: 0.5rem;
-  margin-top: 1.25rem;
-  background: var(--escala-termica);
-  transform-origin: left center;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .inicio h1::after {
-    animation: calentar 1.1s cubic-bezier(0.22, 0.8, 0.3, 1) both;
-  }
-}
-
-@keyframes calentar {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
+  color: var(--color-blanco);
 }
 
 .nombre-completo {
   max-width: 30ch;
   margin: 1.5rem 0 0;
   font-size: clamp(1.15rem, 2.4vw, 1.6rem);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.3;
 }
 
@@ -328,7 +369,7 @@ p {
   margin: 1.25rem 0 0;
   font-size: clamp(1.05rem, 1.8vw, 1.25rem);
   line-height: 1.6;
-  opacity: 0.88;
+  opacity: 0.9;
 }
 
 .universidad {
@@ -337,7 +378,7 @@ p {
   gap: 1rem;
   margin-top: 3rem;
   padding-top: 1.5rem;
-  border-top: 1px solid rgba(233, 238, 240, 0.25);
+  border-top: 1px solid rgba(241, 245, 251, 0.25);
 }
 
 .logo-universidad {
@@ -351,13 +392,65 @@ p {
   font-size: 0.95rem;
 }
 
-/* ---------- Estructura común de las secciones ---------- */
+/* ---------- Secciones: fondo, espacio y onda superior ---------- */
+
+.que-hacemos,
+.identidad,
+.proyectos,
+.unete,
+.pie {
+  position: relative;
+  background: var(--fondo);
+}
+
+.que-hacemos {
+  --fondo: var(--color-fondo-claro);
+}
+
+.identidad {
+  --fondo: var(--color-menta);
+}
+
+.proyectos {
+  --fondo: var(--color-blanco);
+}
+
+.unete {
+  --fondo: var(--color-granate);
+}
+
+.pie {
+  --fondo: var(--color-noche-profundo);
+}
 
 .que-hacemos,
 .identidad,
 .proyectos,
 .unete {
-  padding: var(--espacio-seccion) var(--margen-lateral);
+  padding: var(--espacio-seccion) var(--margen-lateral) calc(var(--espacio-seccion) + var(--onda));
+}
+
+/* La onda es un trozo de la propia sección que sube sobre la anterior */
+.que-hacemos::before,
+.identidad::before,
+.proyectos::before,
+.unete::before,
+.pie::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% - 1px);
+  height: var(--onda);
+  background: var(--fondo);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 70C150 10 300 10 450 60S750 110 900 60 1150 20 1200 50V120H0Z'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0 70C150 10 300 10 450 60S750 110 900 60 1150 20 1200 50V120H0Z'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+}
+
+/* Cada dos secciones la onda se invierte, para que no se repita igual */
+.identidad::before,
+.unete::before {
+  transform: scaleX(-1);
 }
 
 .que-hacemos h2,
@@ -365,15 +458,15 @@ p {
 .proyectos h2,
 .unete h2 {
   margin: 0 0 0.75rem;
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.015em;
+  font-size: clamp(2.1rem, 5.5vw, 3.75rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
 }
 
 .intro {
   max-width: 52ch;
-  margin: 0 0 2.5rem;
+  margin: 0 0 2.75rem;
   font-size: 1.15rem;
   color: var(--color-texto-suave);
 }
@@ -383,44 +476,41 @@ p {
 .rejilla {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
-  gap: 1.5rem;
+  gap: 2rem;
 }
 
 /* Dos columnas: nunca más estrechas que 20rem */
 .rejilla-dos {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
-  max-width: 54rem;
+  max-width: 56rem;
 }
 
+/* Tarjeta con forma de hoja, contorno grueso y sombra dura */
 .tarjeta {
-  --posicion: 0%; /* 0% = extremo frío, 100% = extremo cálido */
+  --sombra: var(--color-menta);
   display: flex;
   flex-direction: column;
-  padding: 1.75rem 1.5rem 1.5rem;
+  padding: 1.9rem 1.75rem 1.75rem;
   background: var(--color-blanco);
-  border: 1px solid var(--color-linea);
-  border-top: 5px solid var(--color-frio);
-  border-top-color: color-mix(in srgb, var(--color-acento) var(--posicion), var(--color-frio));
-  border-radius: 0.25rem;
+  border: 3px solid var(--color-noche);
+  border-radius: var(--radio-hoja);
+  box-shadow: 0.5rem 0.5rem 0 var(--sombra);
 }
 
-/* Cada tarjeta sube un escalón en la escala térmica */
+/* La sombra recorre la paleta: menta, granate, noche */
 .tarjeta:nth-child(2) {
-  --posicion: 50%;
+  --sombra: var(--color-granate);
 }
 
 .tarjeta:nth-child(3) {
-  --posicion: 100%;
-}
-
-.rejilla-dos .tarjeta:nth-child(2) {
-  --posicion: 100%;
+  --sombra: var(--color-noche);
 }
 
 .tarjeta h3 {
   margin: 0 0 0.75rem;
-  font-size: 1.25rem;
-  line-height: 1.25;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
 .tarjeta p {
@@ -428,36 +518,44 @@ p {
   color: var(--color-texto-suave);
 }
 
-/* Estado de un proyecto: va siempre al pie de la tarjeta */
+.tarjeta p:not(.estado):not(:last-child) {
+  margin-bottom: 1.25rem;
+}
+
+/* Estado de un proyecto: una etiqueta al pie de la tarjeta */
 .tarjeta .estado {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  align-self: flex-start;
   margin-top: auto;
-  padding-top: 1.25rem;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--color-texto);
+  padding: 0.25rem 0.9rem;
+  background: var(--color-menta-suave);
+  border: 2px solid var(--color-noche);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--color-noche);
 }
 
 .estado::before {
   content: "";
   width: 0.6rem;
   height: 0.6rem;
-  background: color-mix(in srgb, var(--color-acento) var(--posicion), var(--color-frio));
+  background: var(--color-granate);
   border-radius: 50%;
 }
 
 /* ---------- Qué hacemos ---------- */
 
-.que-hacemos {
-  background: var(--color-fondo-claro);
+.que-hacemos h2 {
+  color: var(--color-noche);
 }
 
-/* ---------- Misión, visión y valores ---------- */
+/* ---------- Misión, visión y valores (sobre menta) ---------- */
 
 .identidad {
-  background: var(--color-blanco);
+  color: var(--color-noche);
 }
 
 .identidad h2 {
@@ -466,32 +564,26 @@ p {
 
 .bloque {
   display: grid;
-  grid-template-columns: minmax(9rem, 1fr) 3fr;
+  grid-template-columns: minmax(10rem, 1fr) 3fr;
   gap: 1.5rem;
   padding-block: 2.25rem;
-  border-top: 1px solid var(--color-linea);
+  border-top: 3px solid var(--color-noche);
 }
 
 .bloque:last-child {
-  border-bottom: 1px solid var(--color-linea);
+  border-bottom: 3px solid var(--color-noche);
 }
 
 .bloque h3 {
+  --c: var(--color-noche);
+  --g: 0.16em;
+  --brazo: 0.7em;
   align-self: start;
   margin: 0;
-  padding-left: 0.9rem;
-  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
-  line-height: 1.2;
-  border-left: 5px solid var(--color-frio);
-}
-
-/* Misión → visión → valores suben de frío a calor */
-#vision h3 {
-  border-left-color: color-mix(in srgb, var(--color-acento) 50%, var(--color-frio));
-}
-
-#valores h3 {
-  border-left-color: var(--color-acento);
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
 }
 
 .bloque p {
@@ -503,28 +595,28 @@ p {
 
 /* ---------- Proyectos ---------- */
 
-.proyectos {
-  background: var(--color-fondo-claro);
+.proyectos .intro {
+  color: var(--color-texto-suave);
 }
 
-/* ---------- Únete ---------- */
+/* ---------- Únete (sobre granate) ---------- */
 
 .unete {
-  background:
-    radial-gradient(40rem 26rem at 100% 0%, rgba(240, 162, 58, 0.2), transparent 65%),
-    var(--color-fondo-oscuro);
   color: var(--color-texto-claro);
 }
 
 .unete .intro {
-  color: rgba(233, 238, 240, 0.85);
+  color: rgba(241, 245, 251, 0.9);
 }
 
 .unete .tarjeta {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(233, 238, 240, 0.2);
-  border-top-color: var(--color-frio);
-  border-top-color: color-mix(in srgb, var(--color-acento) var(--posicion), var(--color-frio));
+  --sombra: var(--color-menta);
+  background: var(--color-noche);
+  border-color: var(--color-menta);
+}
+
+.unete .tarjeta:nth-child(2) {
+  --sombra: var(--color-menta);
 }
 
 .unete .tarjeta h3 {
@@ -532,7 +624,7 @@ p {
 }
 
 .unete .tarjeta p {
-  color: rgba(233, 238, 240, 0.85);
+  color: rgba(241, 245, 251, 0.88);
 }
 
 /* ---------- Pie ---------- */
@@ -543,12 +635,9 @@ p {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem 2rem;
-  padding: 2rem var(--margen-lateral);
-  background: var(--color-fondo-profundo);
+  padding: 2.25rem var(--margen-lateral) 2.5rem;
   color: var(--color-texto-claro);
   font-size: 0.9rem;
-  border-top: 3px solid transparent;
-  border-image: var(--escala-termica) 1;
 }
 
 .pie p {
@@ -556,12 +645,13 @@ p {
 }
 
 .pie a {
-  color: var(--color-acento);
+  color: var(--color-menta);
+  font-weight: 700;
   text-underline-offset: 0.2em;
 }
 
 .pie a:hover {
-  color: #f6b55c;
+  color: var(--color-menta-claro);
 }
 
 /* ---------- Tablet ---------- */
@@ -572,12 +662,28 @@ p {
     min-height: auto;
   }
 
-  .logo-tenex {
+  .logo-piedra {
+    --w: min(100%, 22rem);
     grid-column: 1;
     grid-row: auto;
     justify-self: start;
-    width: clamp(8rem, 28vw, 11rem);
-    margin-bottom: 1.75rem;
+    margin-bottom: 2.5rem;
+  }
+
+  /* Las manchas pasan a segundo plano, arriba a la derecha */
+  .inicio::before {
+    top: 3rem;
+    right: -5rem;
+    width: clamp(14rem, 55vw, 22rem);
+    transform: none;
+  }
+
+  .inicio::after {
+    top: 14rem;
+    right: auto;
+    bottom: auto;
+    left: -3rem;
+    width: clamp(6rem, 22vw, 10rem);
   }
 }
 
@@ -588,8 +694,13 @@ p {
     gap: 0.75rem;
   }
 
-  /* En pantallas pequeñas la marca se queda solo con el logo */
+  /* En pantallas pequeñas la marca se queda solo con el corchete */
   .marca span {
+    display: none;
+  }
+
+  /* "Inicio" sobra: el corchete de la marca ya lleva al inicio */
+  .menu li:first-child {
     display: none;
   }
 
@@ -632,12 +743,20 @@ p {
 @media print {
   .cabecera,
   .salto,
-  .acciones {
+  .acciones,
+  .inicio::before,
+  .inicio::after,
+  .que-hacemos::before,
+  .identidad::before,
+  .proyectos::before,
+  .unete::before,
+  .pie::before {
     display: none;
   }
 
   body,
   .inicio,
+  .identidad,
   .unete,
   .pie {
     background: #fff;
@@ -646,5 +765,9 @@ p {
 
   .inicio {
     min-height: auto;
+  }
+
+  .tarjeta {
+    box-shadow: none;
   }
 }
