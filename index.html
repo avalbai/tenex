@@ -3,54 +3,139 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1f2a">
+
   <title>TENEX · Tecnologías Energéticas Emergentes</title>
   <meta name="description" content="TENEX es un colectivo de estudiantes que despierta la vocación energética con proyectos de ingeniería reales y divulgación.">
 
-  <!-- El CSS se añadirá después. Crea la carpeta css/ y el archivo estilos.css cuando lo tengas. -->
+  <!-- TODO: sustituye por la URL real de tu GitHub Pages (https://TU-USUARIO.github.io/TU-REPO/) -->
+  <link rel="canonical" href="https://TU-USUARIO.github.io/">
+
+  <!-- Icono de pestaña (puedes reutilizar el logo; idealmente un PNG cuadrado de 512x512) -->
+  <link rel="icon" type="image/png" href="img/Logo-2.png">
+
+  <!-- Vista previa al compartir el enlace (WhatsApp, LinkedIn, Instagram, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="TENEX · Tecnologías Energéticas Emergentes">
+  <meta property="og:description" content="Estudiantes que diseñan el futuro energético: proyectos de ingeniería reales y divulgación.">
+  <meta property="og:image" content="https://TU-USUARIO.github.io/img/Logo-2.png">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Datos estructurados para buscadores -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "TENEX",
+    "alternateName": "Tecnologías Energéticas Emergentes",
+    "description": "Colectivo de estudiantes que despierta la vocación energética con proyectos de ingeniería reales y divulgación.",
+    "logo": "img/Logo-2.png",
+    "sameAs": ["https://www.instagram.com/tenex.valencia.instagram/"]
+  }
+  </script>
+
+  <!-- El CSS se mejorará después: css/estilos.css -->
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 
 <body>
 
+  <!-- Enlace para saltar al contenido (accesibilidad con teclado) -->
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
   <!-- ================= CABECERA Y MENÚ ================= -->
   <header class="cabecera">
+    <a class="marca" href="#inicio" aria-label="TENEX, ir al inicio">
+      <img src="img/Logo-2.png" alt="" width="40" height="40">
+      <span>TENEX</span>
+    </a>
+
     <nav class="menu" aria-label="Navegación principal">
       <ul>
         <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#que-hacemos">Qué hacemos</a></li>
         <li><a href="#identidad">Misión, visión y valores</a></li>
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#unete" class="boton-menu">Únete</a></li>
       </ul>
     </nav>
   </header>
 
-  <main>
+  <main id="contenido">
 
     <!-- ================= SECCIÓN 1: INICIO ================= -->
-    <section id="inicio" class="inicio">
+    <section id="inicio" class="inicio" aria-labelledby="titulo-inicio">
       <img
         class="logo-tenex"
         src="img/Logo-2.png"
         alt="Logo de TENEX"
-        width="240">
+        width="240"
+        height="240"
+        fetchpriority="high">
 
-      <h1>TENEX</h1>
+      <h1 id="titulo-inicio">TENEX</h1>
       <p class="nombre-completo">Asociación Tecnologías Energéticas Emergentes</p>
 
-      <!--
-      Universidad / facultad: cambia el texto y el logo por los vuestros
+      <p class="lema">
+        ¿Y si el próximo gran cambio energético lo diseñas tú?
+        Somos estudiantes que aprenden energía haciendo ingeniería de verdad.
+      </p>
+
+      <div class="acciones">
+        <a class="boton boton-principal" href="#unete">Únete a TENEX</a>
+        <a class="boton boton-secundario" href="https://www.instagram.com/tenex.valencia.instagram/" target="_blank" rel="noopener">Síguenos en Instagram</a>
+      </div>
+
+      <!-- Universidad / facultad: cambia el texto y el logo por los vuestros -->
       <div class="universidad">
         <img
           class="logo-universidad"
           src="img/logo-universidad.png"
           alt="Logo de la universidad"
-          width="160">
+          width="160"
+          height="80">
         <p>[Nombre de la universidad y de la facultad]</p>
       </div>
     </section>
-    -->
 
-    <!-- ================= SECCIÓN 2: MISIÓN, VISIÓN Y VALORES ================= -->
-    <section id="identidad" class="identidad">
-      <h2>Misión, visión y valores</h2>
+    <!-- ================= SECCIÓN 2: QUÉ HACEMOS ================= -->
+    <section id="que-hacemos" class="que-hacemos" aria-labelledby="titulo-que-hacemos">
+      <h2 id="titulo-que-hacemos">Qué hacemos</h2>
+      <p class="intro">
+        Tres formas de acercarnos a la energía: construir, contar y compartir.
+      </p>
+
+      <div class="rejilla">
+        <article class="tarjeta">
+          <h3>Ingeniería real</h3>
+          <p>
+            Calculamos, simulamos y diseñamos sistemas energéticos con las
+            mismas herramientas que se usan en la industria.
+          </p>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Divulgación</h3>
+          <p>
+            Explicamos de dónde sale la energía que consumimos con rigor
+            técnico y lenguaje claro, en redes sociales y en eventos.
+          </p>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Comunidad</h3>
+          <p>
+            Reunimos a estudiantes de energía, informática, telecomunicaciones
+            y otros grados para aprender juntos y conectar con el sector.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= SECCIÓN 3: MISIÓN, VISIÓN Y VALORES ================= -->
+    <section id="identidad" class="identidad" aria-labelledby="titulo-identidad">
+      <h2 id="titulo-identidad">Misión, visión y valores</h2>
 
       <article id="mision" class="bloque">
         <h3>Misión</h3>
@@ -82,12 +167,83 @@
       </article>
     </section>
 
+    <!-- ================= SECCIÓN 4: PROYECTOS ================= -->
+    <!-- TODO: ajusta títulos y descripciones a vuestros proyectos reales. Añade o quita tarjetas. -->
+    <section id="proyectos" class="proyectos" aria-labelledby="titulo-proyectos">
+      <h2 id="titulo-proyectos">Proyectos</h2>
+      <p class="intro">En lo que estamos trabajando ahora mismo.</p>
+
+      <div class="rejilla">
+        <article class="tarjeta">
+          <h3>Temperaturas en una pastilla de combustible</h3>
+          <p>
+            Modelo de la distribución radial de temperaturas en una pastilla
+            de combustible nuclear, de la hoja de cálculo a diferencias finitas.
+          </p>
+          <p class="estado">En desarrollo</p>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Control de una varilla en ebullición</h3>
+          <p>
+            Diseño del control de una varilla sumergida en refrigerante en
+            ebullición, con simulación y supervisión SCADA.
+          </p>
+          <p class="estado">En desarrollo</p>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Divulgación en redes</h3>
+          <p>
+            Carruseles y vídeos cortos sobre transferencia de calor,
+            geotermia y el futuro del sistema energético español.
+          </p>
+          <p class="estado">Activo</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= SECCIÓN 5: ÚNETE ================= -->
+    <section id="unete" class="unete" aria-labelledby="titulo-unete">
+      <h2 id="titulo-unete">Únete a TENEX</h2>
+      <p class="intro">
+        Buscamos personas con ganas de construir algo sólido desde el principio.
+      </p>
+
+      <div class="rejilla rejilla-dos">
+        <article class="tarjeta">
+          <h3>Perfiles técnicos</h3>
+          <p>
+            Estudiantes de Grado o Máster interesados en el futuro energético
+            de España.
+          </p>
+        </article>
+
+        <article class="tarjeta">
+          <h3>Diseño y comunicación</h3>
+          <p>
+            Personas interesadas en darnos visibilidad y construir nuestra
+            identidad.
+          </p>
+        </article>
+      </div>
+
+      <!-- TODO: pega aquí el enlace de tu formulario de Microsoft Forms -->
+      <p class="acciones">
+        <a class="boton boton-principal" href="https://forms.office.com/TU-ENLACE" target="_blank" rel="noopener">Inscribirme</a>
+      </p>
+    </section>
+
   </main>
 
   <!-- ================= PIE ================= -->
   <footer class="pie">
     <p>TENEX · Asociación Tecnologías Energéticas Emergentes</p>
-    <p>Instagram: <a href="https://www.instagram.com/tenex.valencia.instagram/" target="_blank" rel="noopener">@tenex.instagram</a></p>
+    <p>
+      Instagram:
+      <a href="https://www.instagram.com/tenex.valencia.instagram/" target="_blank" rel="noopener">@tenex.instagram</a>
+    </p>
+    <p><a href="#inicio">Volver arriba</a></p>
   </footer>
 
 </body>
