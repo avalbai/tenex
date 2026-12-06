@@ -46,7 +46,7 @@
   <!-- ================= CABECERA Y MENÚ ================= -->
   <header class="cabecera">
     <a class="marca" href="#inicio" aria-label="TENEX, ir al inicio">
-      <img src="img/logo-transparente-blanco.png" alt="" width="80" height="80">
+      <img src="img/logo-transparente-blanco.png" alt="" width="503" height="215">
       <span>TENEX</span>
     </a>
 
@@ -65,15 +65,27 @@
 
     <!-- ================= SECCIÓN 1: INICIO ================= -->
     <section id="inicio" class="inicio" aria-labelledby="titulo-inicio">
-      <div class="logo-piedra">
+
+      <!-- ============ FOTO DESTACADA (la burbuja blanca) ============
+           Para cambiarla edita solo estas tres cosas:
+             1) src   → la foto (img/foto-inicio.jpg). Se recorta sola a formato 4:3.
+             2) el texto de <span class="foto-pie"> → el pie de foto.
+             3) href  → a dónde lleva al pulsarla. Ejemplos:
+                  href="#proyectos"
+                      baja a un apartado de la web (usa el id de la sección)
+                  href="https://www.instagram.com/p/CODIGO/" target="_blank" rel="noopener"
+                      abre una publicación de Instagram en una pestaña nueva
+           Cambia también el alt: describe lo que se ve en la foto. -->
+      <a class="foto-destacada" href="#proyectos">
         <img
-          class="logo-tenex"
-          src="img/logo-transparente-negro.png"
-          alt="Logo de TENEX: Tecnologías Energéticas Emergentes"
-          width="503"
-          height="215"
+          class="foto-img"
+          src="img/foto-inicio.jpg"
+          alt="Foto de ejemplo: sustitúyela por una vuestra"
+          width="1200"
+          height="900"
           fetchpriority="high">
-      </div>
+        <span class="foto-pie">Pie de foto: cuenta aquí lo que se ve</span>
+      </a>
 
       <h1 id="titulo-inicio">TENEX</h1>
       <p class="nombre-completo">Colectivo Estudiantil Tecnologías Energéticas Emergentes</p>
