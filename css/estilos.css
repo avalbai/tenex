@@ -33,7 +33,7 @@
   --fuente: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   /* --- Medidas --- */
-  --alto-cabecera: 3.75rem;
+  --alto-cabecera: 5.25rem;
   --ancho-max: 72rem;
   --margen-lateral: max(
     clamp(1.25rem, 6vw, 5rem),
@@ -155,10 +155,10 @@ p {
   text-decoration: none;
 }
 
+/* Logo completo (con letras): necesita altura para que se lea */
 .marca img {
-  width: 2.5rem;
-  height: 2.5rem;
-  margin-left: -0.5rem;
+  width: auto;
+  height: 4rem;
   object-fit: contain;
 }
 
@@ -297,7 +297,7 @@ p {
   aspect-ratio: 1;
   background: var(--color-menta);
   border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
-  transform: translateY(-50%);
+  translate: 0 -50%;
 }
 
 .inicio::after {
@@ -309,15 +309,48 @@ p {
   border-radius: 42% 58% 38% 62% / 55% 40% 60% 45%;
 }
 
+/* Las manchas se deforman, giran y se desplazan despacio */
 @media (prefers-reduced-motion: no-preference) {
   .inicio::before {
-    animation: moldear 16s ease-in-out infinite alternate;
+    animation: moldear-menta 14s ease-in-out infinite alternate;
+  }
+
+  .inicio::after {
+    animation: moldear-granate 10s ease-in-out infinite alternate;
   }
 }
 
-@keyframes moldear {
-  to {
-    border-radius: 44% 56% 61% 39% / 40% 62% 38% 60%;
+@keyframes moldear-menta {
+  0% {
+    border-radius: 63% 37% 54% 46% / 55% 48% 52% 45%;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  35% {
+    border-radius: 38% 62% 66% 34% / 38% 66% 34% 62%;
+    transform: translate(-1.5rem, 1rem) rotate(7deg) scale(1.05);
+  }
+  70% {
+    border-radius: 70% 30% 40% 60% / 62% 36% 64% 38%;
+    transform: translate(1rem, -1.25rem) rotate(-6deg) scale(0.97);
+  }
+  100% {
+    border-radius: 46% 54% 32% 68% / 34% 60% 40% 66%;
+    transform: translate(1.5rem, 0.75rem) rotate(10deg) scale(1.04);
+  }
+}
+
+@keyframes moldear-granate {
+  0% {
+    border-radius: 42% 58% 38% 62% / 55% 40% 60% 45%;
+    transform: translate(0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    border-radius: 64% 36% 56% 44% / 40% 62% 38% 60%;
+    transform: translate(-1rem, -1.25rem) rotate(-14deg) scale(1.1);
+  }
+  100% {
+    border-radius: 36% 64% 44% 56% / 62% 38% 62% 38%;
+    transform: translate(0.75rem, 0.5rem) rotate(12deg) scale(0.94);
   }
 }
 
@@ -325,24 +358,87 @@ p {
   grid-column: 1;
 }
 
-/* El logo va dentro de una "piedra" blanca: su texto es negro y su fondo blanco.
-   La forma está en el contenedor (no en la imagen) para que no recorte el corchete. */
-.logo-piedra {
-  --w: clamp(15rem, 36vw, 28rem);
+/* Foto destacada: la burbuja blanca del inicio.
+   Es un único enlace (foto + pie de foto). La foto sigue la curva de la
+   burbuja: su radio es el de la burbuja menos el margen interior. */
+.foto-destacada {
+  --w: clamp(16rem, 36vw, 28rem);
+  --pad: 1rem;
+  --ra: 8rem;    /* esquina superior izquierda */
+  --rb: 4.5rem;  /* superior derecha */
+  --rc: 5.5rem;  /* inferior derecha */
+  --rd: 4rem;    /* inferior izquierda */
+  display: block;
   grid-column: 2;
   grid-row: 1 / span 5;
   align-self: center;
   justify-self: center;
   width: var(--w);
-  padding: calc(var(--w) * 0.09) calc(var(--w) * 0.12);
+  padding: var(--pad) var(--pad) 1.15rem;
   background: var(--color-blanco);
-  border-radius: 26% 34% 24% 30% / 40% 44% 36% 46%;
-  transform: rotate(-2deg);
+  color: var(--color-noche);
+  text-decoration: none;
+  border-radius: var(--ra) var(--rb) var(--rc) var(--rd);
 }
 
-.logo-tenex {
+.foto-img {
+  display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 4 / 3;       /* cualquier foto se recorta a 4:3 */
+  object-fit: cover;
+  border-radius: calc(var(--ra) - var(--pad)) calc(var(--rb) - var(--pad)) 1rem 1rem;
+}
+
+.foto-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0.5rem 0.1rem 0.75rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+/* Flecha que indica que se puede pulsar */
+.foto-pie::after {
+  content: "→";
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--color-menta);
+  border-radius: 50%;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.foto-destacada:hover .foto-pie {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Al enfocar con teclado se mantiene la forma de la burbuja */
+.foto-destacada:focus-visible {
+  border-radius: var(--ra) var(--rb) var(--rc) var(--rd);
+  outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .foto-destacada,
+  .foto-pie::after {
+    transition: transform 0.25s ease;
+  }
+
+  .foto-destacada:hover {
+    transform: translateY(-0.35rem);
+  }
+
+  .foto-destacada:hover .foto-pie::after {
+    transform: translateX(0.3rem);
+  }
 }
 
 .inicio h1 {
@@ -662,7 +758,7 @@ p {
     min-height: auto;
   }
 
-  .logo-piedra {
+  .foto-destacada {
     --w: min(100%, 22rem);
     grid-column: 1;
     grid-row: auto;
@@ -670,12 +766,34 @@ p {
     margin-bottom: 2.5rem;
   }
 
+  /* Cabecera compacta: sin el texto TENEX ni "Inicio" (el logo ya lleva al inicio) */
+  .marca span {
+    display: none;
+  }
+
+  .menu li:first-child {
+    display: none;
+  }
+
+  /* El menú se desliza en horizontal si no cabe */
+  .menu ul {
+    gap: 1.25rem;
+    font-size: 0.95rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-block: 0.5rem;
+  }
+
+  .menu ul::-webkit-scrollbar {
+    display: none;
+  }
+
   /* Las manchas pasan a segundo plano, arriba a la derecha */
   .inicio::before {
     top: 3rem;
     right: -5rem;
     width: clamp(14rem, 55vw, 22rem);
-    transform: none;
+    translate: none;
   }
 
   .inicio::after {
@@ -694,27 +812,8 @@ p {
     gap: 0.75rem;
   }
 
-  /* En pantallas pequeñas la marca se queda solo con el corchete */
-  .marca span {
-    display: none;
-  }
-
-  /* "Inicio" sobra: el corchete de la marca ya lleva al inicio */
-  .menu li:first-child {
-    display: none;
-  }
-
-  /* El menú se desliza en horizontal si no cabe */
-  .menu ul {
-    gap: 1.25rem;
-    font-size: 0.95rem;
-    overflow-x: auto;
-    scrollbar-width: none;
-    padding-block: 0.5rem;
-  }
-
-  .menu ul::-webkit-scrollbar {
-    display: none;
+  .marca img {
+    height: 3.25rem;
   }
 
   .bloque {
